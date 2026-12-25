@@ -85,6 +85,14 @@ const config = {
     locales: ['en'],
   },
 
+  // Readable geometric display + body + monospace fonts (with system fallbacks)
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap',
+      rel: 'stylesheet',
+    },
+  ],
+
   // Expose discovered courses to the homepage component
   customFields: {
     courses,

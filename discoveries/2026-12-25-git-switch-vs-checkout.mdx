@@ -1,0 +1,30 @@
+---
+slug: git-switch-vs-checkout
+title: Using git switch instead of git checkout
+authors: [author]
+tags: [git]
+---
+
+Today I learned that modern Git includes `git switch` — a simpler, clearer command just for switching branches.
+
+{/* truncate */}
+
+For years, `git checkout` did too many unrelated jobs at once: switching branches, creating branches, and discarding file changes. That made it easy to accidentally lose edits with a typo.
+
+Modern Git splits that job into two clearer commands:
+
+```bash
+# Switch to an existing branch
+git switch main
+
+# Create and switch to a new branch
+git switch -c fix-typo
+```
+
+And when you want to undo changes to a specific file, there is a matching command: `git restore`.
+
+I like this discovery because the command name matches what I am actually trying to do — much easier to remember months later.
+
+## Source
+
+- [Git Reference — git-switch](https://git-scm.com/docs/git-switch)

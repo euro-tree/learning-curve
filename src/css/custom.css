@@ -1,0 +1,55 @@
+/**
+ * Global styles built on top of Docusaurus's default Infima theme.
+ * Supports both light mode and dark mode automatically.
+ */
+
+:root {
+  --ifm-color-primary: #2e8555;
+  --ifm-color-primary-dark: #29784c;
+  --ifm-color-primary-darker: #277148;
+  --ifm-color-primary-darkest: #205d3b;
+  --ifm-color-primary-light: #33925d;
+  --ifm-color-primary-lighter: #359962;
+  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+  --lc-card-bg: #ffffff;
+  --lc-card-border: #e3e8ee;
+  --lc-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --lc-badge-bg: #e6f4ec;
+  --lc-badge-text: #1f5c3a;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #43d39e;
+  --ifm-color-primary-dark: #2ec990;
+  --ifm-color-primary-darker: #2bbf88;
+  --ifm-color-primary-darkest: #239d70;
+  --ifm-color-primary-light: #5ad9aa;
+  --ifm-color-primary-lighter: #66dcb1;
+  --ifm-color-primary-lightest: #8ae5c4;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.32);
+  --lc-card-bg: #1e2227;
+  --lc-card-border: #2f3640;
+  --lc-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --lc-badge-bg: rgba(67, 211, 158, 0.14);
+  --lc-badge-text: #8ae5c4;
+}
+
+/* Make quiz <details> blocks look clean and easy to spot */
+.markdown details {
+  background-color: var(--lc-card-bg);
+  border: 1px solid var(--lc-card-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.markdown details summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.markdown details[open] summary {
+  margin-bottom: 0.6rem;
+}

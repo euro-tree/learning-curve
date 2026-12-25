@@ -1,0 +1,9 @@
+git:
+  label: Git
+  permalink: /git
+  description: Short notes and tips about Git.
+
+learning:
+  label: Learning
+  permalink: /learning
+  description: Things worth remembering and revisiting.

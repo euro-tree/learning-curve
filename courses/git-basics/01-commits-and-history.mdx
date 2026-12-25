@@ -1,0 +1,153 @@
+---
+title: Commits and History
+sidebar_label: 1. Commits and History
+sidebar_position: 1
+description: Learn what a Git commit is, why staging exists, and how to save your first clear snapshot of a project.
+---
+
+## What you will learn
+
+By the end of this lesson, you will be able to:
+
+- Explain what a **commit** is using everyday language.
+- Describe the three places your files live in Git: working directory, staging area, and history.
+- Save a snapshot of your project using `git status`, `git add`, and `git commit`.
+- Read a short summary of past commits with `git log`.
+
+## Simple explanation
+
+Imagine you are writing a long essay and want to keep safe backup copies at important milestones — *not* files called `essay-final-v2-REALLY-final.docx`.
+
+**Git** solves that problem. Every time you reach a good stopping point, you take a **snapshot** of your project called a **commit**. Each commit saves:
+
+- Which files changed and what changed inside them.
+- Who made the change and when.
+- A short message explaining *why* you made the change.
+
+Before taking a snapshot, Git gives you a preparation step called the **staging area** (also called the *index*). Think of it like a shipping box:
+
+1. **Working directory** — Your desk, where you edit files freely.
+2. **Staging area** — The box on your desk where you place *only* the changes that belong in the next snapshot.
+3. **Commit history (repository)** — The sealed, labeled boxes stored neatly on a shelf so you can inspect or revisit any milestone later.
+
+Because you choose what goes into the box first, you can keep each commit small, focused, and easy to understand.
+
+## Example
+
+Let's create a tiny folder, turn it into a Git repository, and save your first commit.
+
+```bash
+mkdir hello-git
+cd hello-git
+git init
+```
+
+Now create a simple text file called `notes.txt`:
+
+```bash
+echo "My first Git note" > notes.txt
+```
+
+Check what Git sees right now:
+
+```bash
+git status
+```
+
+You will see something like:
+
+```text
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        notes.txt
+```
+
+"Untracked" simply means Git notices the file on your desk, but hasn't been asked to save it yet.
+
+Put `notes.txt` into the staging box:
+
+```bash
+git add notes.txt
+```
+
+Seal the box and label it with a clear message:
+
+```bash
+git commit -m "Add initial notes file"
+```
+
+Now view your history:
+
+```bash
+git log --oneline
+```
+
+Output (your short ID will be different):
+
+```text
+a1b2c3d (HEAD -> main) Add initial notes file
+```
+
+You just saved your first permanent checkpoint. Even if you delete `notes.txt` later or rewrite it completely, that snapshot is safely stored in your commit history.
+
+## Common mistakes
+
+### Mistake 1: Running `git commit` before `git add`
+
+If you edit a file and jump straight to `git commit -m "Update notes"`, Git may say `nothing added to commit`. Remember the two-step habit: **pack the box** (`git add`), then **seal the box** (`git commit`). Running `git status` first always shows you which step you are on.
+
+### Mistake 2: Writing vague commit messages
+
+Messages like `"fix"`, `"stuff"`, or `"changes"` don't help your future self when you are hunting through history a month later. Aim for a short sentence describing *what* changed and *why*, such as `"Fix typo in installation instructions"` or `"Add welcome note"`.
+
+### Mistake 3: Forgetting to set your name and email
+
+The first time you run `git commit` on a new computer, Git may refuse with `Author identity unknown`. Set it once globally and retry your commit:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+### Mistake 4: Committing huge unrelated changes together
+
+If you fix a typo *and* redesign a whole page *and* add a new tool in one commit, it becomes hard to understand or undo just one part later. Stage and commit one logical change at a time.
+
+## Quick quiz
+
+Click each question to check your answer.
+
+<details>
+<summary>1. What is the difference between the working directory and the staging area?</summary>
+
+The **working directory** is where you actively edit files. The **staging area** is where you select the specific changes you want to include in your *next* commit.
+
+</details>
+
+<details>
+<summary>2. Which command shows you which files are modified, staged, or untracked?</summary>
+
+`git status`. It is completely safe to run at any time because it never changes your files.
+
+</details>
+
+<details>
+<summary>3. If you run `git commit -m "Add notes"` right after editing a file without staging it, what happens?</summary>
+
+Git will not include those new edits in the commit because they were not added to the staging area with `git add` first.
+
+</details>
+
+## Summary
+
+- A **commit** is a labeled snapshot of your project at a point in time.
+- Changes move through three steps: **working directory** → **staging area** (`git add`) → **history** (`git commit`).
+- Run `git status` whenever you want to see what Git is tracking and what is ready to commit.
+- Run `git log --oneline` to scan a clean list of past commits.
+- Small commits with clear messages make your history genuinely useful to revisit.
+
+## Sources
+
+- [Pro Git Book — 1.3 What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) — Free official book explaining Git's snapshot model clearly.
+- [Pro Git Book — 2.2 Recording Changes to the Repository](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) — Detailed guide to `git status`, `git add`, and `git commit`.
+- [Git Reference — git-log](https://git-scm.com/docs/git-log) — Official documentation for viewing commit history and formatting options.

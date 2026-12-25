@@ -25,18 +25,15 @@ docusaurus.config.js      # Main site settings (title, GitHub username, search, 
 
 ---
 
-## First-time setup (do this once)
+## Site setup
 
-1. Open `docusaurus.config.js` and replace:
-   - `YOUR-GITHUB-USERNAME` with your GitHub username.
-   - `learning-curve` if your GitHub repository has a different name.
-   - Optionally update `title` and `tagline` at the top.
-2. Open `discoveries/authors.yml` and replace `Your Name` and `YOUR-GITHUB-USERNAME`.
-3. Install dependencies (if you haven't already):
+The site is configured for GitHub Pages at:
 
-   ```bash
-   npm install
-   ```
+- <https://euro-tree.github.io/learning-curve/>
+
+The deployment settings live in `docusaurus.config.js` and
+`discoveries/authors.yml`. Update `githubUsername` or `repoName` in
+`docusaurus.config.js` if the repository is moved or renamed.
 
 ---
 

@@ -8,8 +8,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {themes as prismThemes} from 'prism-react-renderer';
 
-// ---- Site details to customize (update these for your GitHub account) ----
-const githubUsername = 'YOUR-GITHUB-USERNAME';
+// ---- GitHub Pages site details ----
+const githubUsername = 'euro-tree';
 const repoName = 'learning-curve';
 // --------------------------------------------------------------------------
 
